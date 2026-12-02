@@ -1,5 +1,5 @@
 # Frontend image: build the SPA, serve it with nginx, forward /api to the backend container. Build context: frontend/
-FROM node:20-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
