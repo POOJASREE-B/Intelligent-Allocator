@@ -1,0 +1,84 @@
+# key<TAB>title<TAB>url<TAB>why it helps
+# Keys: step:<id> for a delivery step, skill:<compact label> for a technology (letters and digits of the skill name, lower case).
+# Every address is the publisher's own documentation or a long-standing reference. They are re-checked from the running server (see SourceHealth);
+# an address that answers 404 or 410 is hidden until it works again.
+step:structure	Pro Git book	https://git-scm.com/book/en/v2	Repository, branching and everyday Git commands
+step:structure	GitHub flow	https://docs.github.com/en/get-started/using-github/github-flow	A small branching workflow that suits a short project
+step:structure	Conventional Commits	https://www.conventionalcommits.org/en/v1.0.0/	Readable commit messages that explain what changed
+step:architecture	The C4 model	https://c4model.com/	Draw the system at four levels: context, containers, components, code
+step:architecture	Architecture decision records	https://adr.github.io/	Write down each important decision and why it was made
+step:architecture	The Twelve-Factor App	https://12factor.net/	Configuration, dependencies and logs for deployable applications
+step:environments	The Twelve-Factor App: config	https://12factor.net/config	Keep settings and secrets out of the code
+step:environments	GitHub Actions documentation	https://docs.github.com/en/actions	Build and test automatically on every push
+step:features	User stories (Atlassian)	https://www.atlassian.com/agile/project-management/user-stories	Write each feature as who needs what and why
+step:features	MoSCoW prioritisation	https://www.agilebusiness.org/dsdm-project-framework/moscow-prioritisation.html	Decide what the first version must contain
+step:data	Database design basics (MySQL reference manual)	https://dev.mysql.com/doc/refman/8.4/en/	Tables, keys and indexes from the vendor manual
+step:api	OpenAPI Specification	https://spec.openapis.org/oas/latest.html	Agree the interface in writing before building it
+step:build	The Practical Test Pyramid	https://martinfowler.com/articles/practical-test-pyramid.html	How much of each kind of test to write while building
+step:quality	The Practical Test Pyramid	https://martinfowler.com/articles/practical-test-pyramid.html	Unit, integration and end-to-end tests in the right proportion
+step:quality	Google engineering practices: code review	https://google.github.io/eng-practices/review/	What a good review checks
+step:security	OWASP Application Security Verification Standard	https://owasp.org/www-project-application-security-verification-standard/	A checklist of security requirements to verify
+step:security	OWASP Top 10	https://owasp.org/www-project-top-ten/	The most common web application risks
+step:release	Docker documentation	https://docs.docker.com/	Package and run the application the same way everywhere
+step:release	Semantic Versioning	https://semver.org/	Number releases so that users know what changed
+step:handover	Diataxis	https://diataxis.fr/	Four kinds of documentation: tutorial, how-to, reference, explanation
+step:handover	Keep a Changelog	https://keepachangelog.com/en/1.1.0/	A changelog people can actually read
+skill:java	Java SE documentation	https://docs.oracle.com/en/java/javase/17/	Language and library reference
+skill:springboot	Spring Boot reference documentation	https://docs.spring.io/spring-boot/index.html	Official reference and how-to guides
+skill:spring	Spring Framework reference	https://docs.spring.io/spring-framework/reference/	Core Spring concepts
+skill:hibernate	Hibernate ORM documentation	https://hibernate.org/orm/documentation/	Mapping classes to tables
+skill:junit	JUnit 5 user guide	https://junit.org/junit5/docs/current/user-guide/	Writing and running tests on the JVM
+skill:maven	Apache Maven guides	https://maven.apache.org/guides/	Building and dependency management for Java
+skill:mysql	MySQL reference manual	https://dev.mysql.com/doc/	Official database reference
+skill:postgresql	PostgreSQL documentation	https://www.postgresql.org/docs/	Official database reference
+skill:mongodb	MongoDB manual	https://www.mongodb.com/docs/manual/	Official database reference
+skill:redis	Redis documentation	https://redis.io/docs/	Caching and data structures
+skill:docker	Docker documentation	https://docs.docker.com/	Images, containers and compose files
+skill:kubernetes	Kubernetes documentation	https://kubernetes.io/docs/home/	Concepts and tasks for running containers at scale
+skill:terraform	Terraform documentation	https://developer.hashicorp.com/terraform/docs	Describing infrastructure as code
+skill:python	Python documentation	https://docs.python.org/3/	Language and library reference
+skill:fastapi	FastAPI documentation	https://fastapi.tiangolo.com/	Official tutorial and reference
+skill:django	Django documentation	https://docs.djangoproject.com/	Official tutorial and reference
+skill:flask	Flask documentation	https://flask.palletsprojects.com/	Official tutorial and reference
+skill:pandas	pandas documentation	https://pandas.pydata.org/docs/	Data analysis in Python
+skill:scikitlearn	scikit-learn user guide	https://scikit-learn.org/stable/user_guide.html	Classical machine learning methods
+skill:tensorflow	TensorFlow guides	https://www.tensorflow.org/guide	Building and training neural networks
+skill:pytorch	PyTorch documentation	https://pytorch.org/docs/stable/index.html	Building and training neural networks
+skill:javascript	MDN JavaScript guide	https://developer.mozilla.org/en-US/docs/Web/JavaScript	The standard reference for JavaScript
+skill:typescript	TypeScript documentation	https://www.typescriptlang.org/docs/	Official handbook
+skill:nodejs	Node.js documentation	https://nodejs.org/en/docs	Official reference
+skill:react	React documentation	https://react.dev/	Official learning path and reference
+skill:vuejs	Vue.js guide	https://vuejs.org/guide/introduction.html	Official guide
+skill:angular	Angular documentation	https://angular.dev/	Official guide
+skill:tailwindcss	Tailwind CSS documentation	https://tailwindcss.com/docs	Utility classes reference
+skill:html	MDN HTML guide	https://developer.mozilla.org/en-US/docs/Web/HTML	The standard reference for HTML
+skill:css	MDN CSS guide	https://developer.mozilla.org/en-US/docs/Web/CSS	The standard reference for CSS
+skill:go	Go documentation	https://go.dev/doc/	Official tutorials and reference
+skill:rust	The Rust Programming Language	https://doc.rust-lang.org/book/	The official book
+skill:kotlin	Kotlin documentation	https://kotlinlang.org/docs/home.html	Official reference
+skill:swift	Swift documentation	https://www.swift.org/documentation/	Official reference
+skill:csharp	C# documentation	https://learn.microsoft.com/en-us/dotnet/csharp/	Official reference
+skill:graphql	GraphQL learn	https://graphql.org/learn/	Official introduction
+skill:restapi	Microsoft REST API guidelines	https://github.com/microsoft/api-guidelines	Consistent resource and error design
+skill:jwt	Introduction to JSON Web Tokens	https://jwt.io/introduction	How tokens are structured and verified
+skill:git	Pro Git book	https://git-scm.com/book/en/v2	The standard Git book
+skill:githubactions	GitHub Actions documentation	https://docs.github.com/en/actions	Workflows that build and test automatically
+skill:aws	AWS documentation	https://docs.aws.amazon.com/	Official reference for AWS services
+skill:kafka	Apache Kafka documentation	https://kafka.apache.org/documentation/	Event streaming
+skill:apachespark	Apache Spark documentation	https://spark.apache.org/docs/latest/	Large-scale data processing
+step:skeleton	The technical walking skeleton (Xebia)	https://xebia.com/blog/the-technical-walking-skeleton/	Why to prove one thin slice end to end before building features
+step:skeleton	Prove architecture early (Disciplined Agile, PMI)	https://www.pmi.org/disciplined-agile/construction-goals/prove-architecture-early	Reduce risk by building the risky, end-to-end part first
+step:spike	Prove architecture early (Disciplined Agile, PMI)	https://www.pmi.org/disciplined-agile/construction-goals/prove-architecture-early	Architecture spikes and proofs of concept for risky work
+step:prioritise	MoSCoW prioritisation (Agile Business Consortium)	https://www.agilebusiness.org/?p=1907	Must, Should, Could and Won't, and the effort guideline
+step:prioritise	Prioritising with MoSCoW (Napier University)	https://bdavison.napier.ac.uk/agile/priority/	How priorities move between timeboxes
+step:ml-metric	Rules of Machine Learning (Google)	https://developers.google.com/machine-learning/guides/rules-of-ml	Choosing a metric and starting simple
+step:ml-data	Common pitfalls and recommended practices (scikit-learn)	https://scikit-learn.org/stable/common_pitfalls.html	Splitting data correctly and avoiding leakage
+step:ml-eval	Model evaluation (scikit-learn)	https://scikit-learn.org/stable/modules/model_evaluation.html	Metrics and how to compute them honestly
+step:ml-serve	MLflow documentation	https://mlflow.org/docs/latest/index.html	Packaging and tracking models and runs
+step:api-contract	OpenAPI Specification	https://spec.openapis.org/oas/latest.html	Describing an API before building it
+step:api-load	Grafana k6 documentation	https://grafana.com/docs/k6/latest/	Load-testing an endpoint
+step:mobile-devices	Android testing fundamentals	https://developer.android.com/training/testing	Testing on devices and emulators
+step:mobile-store	App Store Review Guidelines	https://developer.apple.com/app-store/review/guidelines/	What stores check before a release
+step:data-quality	Great Expectations documentation	https://docs.greatexpectations.io/docs/	Writing data-quality checks
+step:tool-spec	Command Line Interface Guidelines	https://clig.dev/	Designing a tool people can use and trust
+step:tool-edge	Command Line Interface Guidelines	https://clig.dev/	Errors, help text and safe behaviour

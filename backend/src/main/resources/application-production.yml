@@ -1,0 +1,14 @@
+# Active when SPRING_PROFILES_ACTIVE=production (docker-compose.prod.yml sets it). The start-up checks in StartupChecks refuse unsafe settings on top of this.
+springdoc:
+  swagger-ui:
+    enabled: false          # the API description is not published on a public server
+  api-docs:
+    enabled: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+logging:
+  level:
+    com.intelligentallocator: INFO

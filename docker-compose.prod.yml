@@ -1,0 +1,81 @@
+# Production stack: MySQL (private network only), recommender (private), API, web (nginx). Put TLS in front of "web" (see docs/DEPLOYMENT.md).
+#   1. cp deploy/production.env.example deploy/production.env      and fill in every secret
+#   2. docker compose -f docker-compose.prod.yml --env-file deploy/production.env up -d --build
+# Nothing but the web container publishes a port. The API refuses to start if a secret is missing, short or still a development default.
+name: intelligent-allocator-prod
+
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: intelligent_allocator
+      MYSQL_USER: allocator
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci", "--max-allowed-packet=64M"]
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uallocator -p$$MYSQL_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  recommender:
+    build: ./recommender
+    restart: unless-stopped
+    environment:
+      RANKER_TOKEN: ${RANKER_TOKEN:?set RANKER_TOKEN}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      mysql: { condition: service_healthy }
+      recommender: { condition: service_started }
+    environment:
+      SPRING_PROFILES_ACTIVE: production
+      ENVIRONMENT: production
+      DATABASE_URL: jdbc:mysql://mysql:3306/intelligent_allocator?useUnicode=true&characterEncoding=utf8&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&rewriteBatchedStatements=true
+      DB_USER: allocator
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET (at least 32 random characters)}
+      DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY:?set DATA_ENCRYPTION_KEY (32 random bytes, url-safe base64; comma-separate several keys to rotate)}
+      PUBLIC_URL: ${PUBLIC_URL:?set PUBLIC_URL (the address people open, e.g. https://allocator.example.com)}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      TRUSTED_PROXY: "true"
+      RANKER_URL: http://recommender:5000
+      RANKER_TOKEN: ${RANKER_TOKEN:?set RANKER_TOKEN}
+      CATALOG_RAW_DIR: /data/raw
+      DATA_DIR: /app/data
+      UPLOAD_DIR: /app/data/uploads
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_NAME: ${ADMIN_NAME:-Administrator}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-Intelligent Allocator <no-reply@localhost>}
+    volumes:
+      - backend_data:/app/data
+      - ./data/raw:/data/raw:ro
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend: { condition: service_healthy }
+    ports:
+      - "${WEB_PORT:-80}:80"
+
+volumes:
+  mysql_data:
+  backend_data:

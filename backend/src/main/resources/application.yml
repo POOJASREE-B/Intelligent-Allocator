@@ -1,0 +1,115 @@
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: none
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: intelligent-allocator
+  datasource:
+    url: ${DATABASE_URL:jdbc:mysql://127.0.0.1:3317/intelligent_allocator?useUnicode=true&characterEncoding=utf8&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&rewriteBatchedStatements=true}
+    username: ${DB_USER:allocator}
+    password: ${DB_PASSWORD:allocator_dev_pw}
+    hikari:
+      maximum-pool-size: 20
+      # READ COMMITTED, not MySQL's default REPEATABLE READ: after the capacity lock is taken, every later read must see what other
+      # transactions committed before they released it. Under REPEATABLE READ a snapshot taken earlier could hide a booking and allow a double-booking.
+      transaction-isolation: TRANSACTION_READ_COMMITTED
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none          # the schema is owned by Flyway (src/main/resources/db/migration)
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+          batch_size: 50
+        order_inserts: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+  jackson:
+    property-naming-strategy: SNAKE_CASE      # the React frontend speaks snake_case
+    default-property-inclusion: always
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 16MB
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+springdoc:
+  swagger-ui:
+    path: /docs
+    enabled: ${DOCS_ENABLED:true}                  # set DOCS_ENABLED=false on a public server
+  api-docs:
+    path: /v3/api-docs
+    enabled: ${DOCS_ENABLED:true}
+
+app:
+  admin:                                           # first administrator, created at start-up only if that e-mail does not exist yet
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}                   # remove it from the environment once the account exists
+    name: ${ADMIN_NAME:Administrator}
+  demo:
+    employees: ${SEED_DEMO:0}                      # e.g. 12 -> employee01..12@demo.invalid built from catalogue skill clusters (max 60)
+  sources:
+    check-enabled: ${SOURCES_CHECK_ENABLED:true}    # re-check the reference links once a day; only links that answer 404/410 are hidden
+  reminders:
+    enabled: ${REMINDERS_ENABLED:true}
+  ocr:
+    command: ${OCR_COMMAND:tesseract}              # Tesseract is installed in the Docker image; without it images are stored but not read
+  environment: ${ENVIRONMENT:development}          # "production" turns on the start-up safety checks
+  public-url: ${PUBLIC_URL:http://localhost:3000}
+  data-dir: ${DATA_DIR:./data}
+  data-encryption-key: ${DATA_ENCRYPTION_KEY:}       # blank -> generated once and kept in data/data_key.txt (development only)
+  trusted-proxy: ${TRUSTED_PROXY:false}
+  rate-limit-enabled: ${RATE_LIMIT_ENABLED:true}
+  cors-origins: ${CORS_ORIGINS:http://localhost:3000,http://127.0.0.1:3000}
+  jwt:
+    secret: ${JWT_SECRET:}                           # blank -> generated once and kept in data/jwt_secret.txt
+    access-minutes: 30
+    refresh-days: 14
+    reset-token-minutes: 30
+  upload:
+    dir: ${UPLOAD_DIR:./data/uploads}
+    max-mb: 15
+  catalog:
+    raw-dir: ${CATALOG_RAW_DIR:../data/raw}
+    import-on-startup: ${CATALOG_IMPORT_ON_STARTUP:true}
+  ranker:
+    url: ${RANKER_URL:http://127.0.0.1:5055}
+    timeout-ms: 4000
+    enabled: ${RANKER_ENABLED:true}
+    token: ${RANKER_TOKEN:}                           # shared secret sent to the recommender (X-Internal-Token); empty = none
+  mail:
+    from: ${SMTP_FROM:Intelligent Allocator <no-reply@localhost>}
+
+logging:
+  level:
+    com.intelligentallocator: INFO
+  pattern:
+    level: "%5p [%X{requestId:-}]"

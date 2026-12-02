@@ -1,0 +1,32 @@
+# secrets and local configuration
+.env
+deploy/production.env
+*.pem
+*.key
+
+# build output
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+recommender/__pycache__/
+recommender/**/__pycache__/
+recommender/.pytest_cache/
+*.py[cod]
+
+# runtime data (encrypted uploads, generated development keys)
+backend/data/
+data/uploads/
+
+# third-party datasets are downloaded, not committed (see data/raw/README.md)
+data/raw/*.zip
+data/raw/*.csv
+
+# logs, editors, OS
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+_to_delete/

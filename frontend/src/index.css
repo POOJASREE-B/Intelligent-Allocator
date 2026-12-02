@@ -1,0 +1,77 @@
+@import '@fontsource-variable/bricolage-grotesque/standard.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Bench: a cool grey-green workshop paper with deep teal ink. Raspberry is reserved for gaps and problems. */
+:root {
+  --color-bg: 230 235 231;
+  --color-surface: 247 249 246;
+  --color-surface-alt: 218 226 221;
+  --color-border: 190 201 195;
+  --color-ink: 18 38 41;
+  --color-ink-muted: 66 88 92;
+  --color-ink-faint: 94 113 117;
+  --color-primary: 18 38 41;
+  --color-primary-light: 30 58 62;
+  --color-accent: 10 108 105;
+  --color-accent-hover: 7 88 86;
+  --color-accent-light: 208 230 226;
+  --color-accent-ink: 255 255 255;
+  --color-match-low: 172 36 72;
+  --color-match-mid: 150 98 8;
+  --color-match-high: 24 118 74;
+}
+/* After hours: teal-black with a soft aqua accent. */
+.dark {
+  --color-bg: 14 26 28;
+  --color-surface: 21 37 40;
+  --color-surface-alt: 31 52 56;
+  --color-border: 49 72 76;
+  --color-ink: 228 238 233;
+  --color-ink-muted: 163 184 183;
+  --color-ink-faint: 124 146 146;
+  --color-primary: 228 238 233;
+  --color-primary-light: 31 52 56;
+  --color-accent: 108 197 189;
+  --color-accent-hover: 136 213 206;
+  --color-accent-light: 26 60 60;
+  --color-accent-ink: 8 30 32;
+  --color-match-low: 242 120 150;
+  --color-match-mid: 232 178 70;
+  --color-match-high: 100 210 152;
+}
+@layer base {
+  /* Every size in the UI is in rem, so scaling the root scales everything: about 20px on a 1366px laptop, 23.5px on a 1920px monitor, at most 24px. */
+  html { font-size: clamp(18px, calc(0.55vw + 13px), 24px); }
+  * { @apply border-border; }
+  body {
+    @apply bg-bg text-ink transition-colors duration-150;
+    font-optical-sizing: auto;
+  }
+  h1, h2, h3, h4 { @apply font-display; font-stretch: 86%; letter-spacing: -0.012em; }
+  h1 { font-weight: 700; }
+  .font-mono { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+  :focus-visible { @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg; }
+  ::selection { @apply bg-accent/25; }
+}
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { @apply bg-ink-faint/40 rounded-full; }
+}
+/* Motion is small and purposeful: a page settles in, a button gives under the finger, a progress bar fills. */
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+/* `backwards`, not `both`: a transform left behind after the animation would turn the page into the containing block of every position:fixed pop-up and push them off screen. */
+.page-in { animation: page-in 0.22s ease-out backwards; }
+button:not(:disabled):active, a[role=button]:active { transform: translateY(1px) scale(0.985); }
+button, a { transition-property: color, background-color, border-color, opacity, transform; transition-duration: 0.15s; }
+@keyframes row-in { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: translateX(0); } }
+.row-in { animation: row-in 0.25s ease-out backwards; }
+/* The one orchestrated moment: slots fill when a board first appears. Everything else only reacts to what the person does. */
+@keyframes slot-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.slot-fill { transform-origin: bottom; animation: slot-fill 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--delay, 0s); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; animation-delay: 0s !important; }
+}
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.animate-toast-in { animation: toast-in 0.2s ease-out; }

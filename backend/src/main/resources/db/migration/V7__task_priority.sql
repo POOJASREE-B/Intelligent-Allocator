@@ -1,0 +1,1 @@
+ALTER TABLE plan_tasks ADD COLUMN priority VARCHAR(10) NULL;

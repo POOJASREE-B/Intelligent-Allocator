@@ -1,0 +1,86 @@
+# The whole system:  mysql  <-  backend (Spring Boot)  ->  recommender (Flask)   and   web (nginx + React) in front.
+#
+#   everything:        docker compose up --build        then open http://localhost:3000
+#   only the database  docker compose up -d mysql recommender   (run the backend from IntelliJ / `mvn spring-boot:run`, the frontend with `npm run dev`)
+#
+# The skills catalogue (ESCO + O*NET) is imported on the first start from ./data/raw (the downloaded ESCO / O*NET / TalentCLEF zips).
+# Defaults are for a laptop. For a server set the variables in .env (see .env.example): ENVIRONMENT=production makes the API refuse unsafe settings.
+name: intelligent-allocator-spring
+
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_dev_pw}
+      MYSQL_DATABASE: intelligent_allocator
+      MYSQL_USER: allocator
+      MYSQL_PASSWORD: ${DB_PASSWORD:-allocator_dev_pw}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci", "--max-allowed-packet=64M"]
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3317}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uallocator -p$$MYSQL_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  recommender:
+    build: ./recommender
+    restart: unless-stopped
+    environment:
+      RANKER_TOKEN: ${RANKER_TOKEN:-}
+    ports:
+      - "127.0.0.1:${RECOMMENDER_PORT:-5055}:5000"
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      mysql: { condition: service_healthy }
+      recommender: { condition: service_started }
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: jdbc:mysql://mysql:3306/intelligent_allocator?useUnicode=true&characterEncoding=utf8&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&rewriteBatchedStatements=true
+      DB_USER: allocator
+      DB_PASSWORD: ${DB_PASSWORD:-allocator_dev_pw}
+      JWT_SECRET: ${JWT_SECRET:-}
+      DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY:-}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3000}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}               # same origin through nginx, so none needed
+      TRUSTED_PROXY: "true"                       # nginx sits in front and sets X-Forwarded-For itself
+      RANKER_URL: http://recommender:5000
+      RANKER_TOKEN: ${RANKER_TOKEN:-}
+      CATALOG_RAW_DIR: /data/raw
+      DATA_DIR: /app/data
+      UPLOAD_DIR: /app/data/uploads
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_NAME: ${ADMIN_NAME:-Administrator}
+      SEED_DEMO: ${SEED_DEMO:-0}
+      DOCS_ENABLED: ${DOCS_ENABLED:-true}
+      REMINDERS_ENABLED: ${REMINDERS_ENABLED:-true}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-Intelligent Allocator <no-reply@localhost>}
+    volumes:
+      - backend_data:/app/data                    # uploads (encrypted), generated dev keys
+      - ./data/raw:/data/raw:ro                     # ESCO, O*NET and TalentCLEF zips (copied into this folder)
+    ports:
+      - "127.0.0.1:${API_PORT:-8088}:8080"        # API + Swagger UI at /docs
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend: { condition: service_healthy }       # the web server starts only once the API answers, so nobody meets a 502 while it boots
+    ports:
+      - "${WEB_PORT:-3000}:80"
+
+volumes:
+  mysql_data:
+  backend_data:

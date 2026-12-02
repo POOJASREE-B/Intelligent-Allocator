@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Development: Spring Boot's normal console output (with the request id from logging.pattern.level).
+     Production: one JSON object per line (logback's built-in JsonEncoder: timestamp, level, loggerName, message, throwable and the MDC,
+     which carries requestId), so a log platform can index them without parsing text. -->
+<configuration>
+  <springProfile name="production">
+    <appender name="JSON" class="ch.qos.logback.core.ConsoleAppender">
+      <encoder class="ch.qos.logback.classic.encoder.JsonEncoder"/>
+    </appender>
+    <root level="INFO">
+      <appender-ref ref="JSON"/>
+    </root>
+  </springProfile>
+  <springProfile name="!production">
+    <include resource="org/springframework/boot/logging/logback/base.xml"/>
+  </springProfile>
+</configuration>

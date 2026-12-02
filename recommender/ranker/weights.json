@@ -1,0 +1,23 @@
+{
+  "version": "2026.11-priors-1",
+  "note": "Design priors, not learned. Positive weights share one unit of score; penalties subtract from it. Change them here and restart; the model card and every explanation follow.",
+  "positive": {
+    "must_exact": 0.28,
+    "must_related": 0.07,
+    "nice_exact": 0.07,
+    "nice_related": 0.02,
+    "text_norm": 0.18,
+    "text_raw": 0.07,
+    "headline_match": 0.04,
+    "experience_fit": 0.07,
+    "skill_depth": 0.04,
+    "availability_fit": 0.16
+  },
+  "penalties": {
+    "must_missing": -0.25,
+    "level_shortfall": -0.08,
+    "undocumented": -0.05,
+    "utilization": -0.04,
+    "start_delay": -0.06
+  }
+}
