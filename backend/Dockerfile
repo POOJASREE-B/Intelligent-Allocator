@@ -8,7 +8,7 @@ COPY src ./src
 RUN mvn -q -B -Dmaven.test.skip=true package && cp target/*.jar /app.jar
 
 # ---- run ----
-FROM eclipse-temurin:17-jre
+FROM eclipse-temurin:24-jre
 # curl: health check. tesseract-ocr: reads images and scanned PDF pages (OCR). fontconfig, fonts and freetype: Java's headless graphics, which
 # PDF page rendering and image scaling need - without them the JVM throws NoClassDefFoundError/UnsatisfiedLinkError on the first such call.
 RUN apt-get update && apt-get install -y --no-install-recommends curl tesseract-ocr tesseract-ocr-eng fontconfig fonts-dejavu-core libfreetype6 \
