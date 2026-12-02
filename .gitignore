@@ -30,3 +30,6 @@ data/raw/*.csv
 .DS_Store
 Thumbs.db
 _to_delete/
+
+# personal run notes (contain local paths), kept on this machine only
+docs/GUIDE.md
