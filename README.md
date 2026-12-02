@@ -83,8 +83,8 @@ You do not need Java, Maven, Python, or Node installed to run the application. T
 ### 1. Get the code
 
 ```
-git clone https://github.com/<your-username>/intelligent-allocator.git
-cd intelligent-allocator
+git clone https://github.com/POOJASREE-B/Intelligent-Allocator.git
+cd Intelligent-Allocator
 ```
 
 ### 2. Add the skill catalogue data
@@ -211,8 +211,7 @@ frontend/       React web application and nginx configuration
 data/           Dataset provenance; raw archives go in data/raw (not committed)
 docs/           Architecture, API, decisions, deployment, evaluation
 deploy/         Production environment template
-docker/         Container support files
-.github/        CI, code scanning, dependency updates, templates
+.github/        CI, code scanning, dependency updates
 ```
 
 ## Documentation
