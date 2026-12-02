@@ -224,7 +224,6 @@ deploy/         Production environment template
 - [Production readiness and gaps](docs/ENTERPRISE.md)
 - [Security policy and controls](SECURITY.md)
 - [Data provenance](data/PROVENANCE.md)
-- [Contributing](CONTRIBUTING.md)
 
 ## Known limitations
 

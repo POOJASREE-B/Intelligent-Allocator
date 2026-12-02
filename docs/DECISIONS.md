@@ -2,7 +2,7 @@
 
 Every non-obvious choice, the alternatives that were considered, the evidence, and where the choice is weak. "Learned" means a number was
 fitted to data by a procedure that can be re-run; "fixed" means a rule written by hand because no labelled data exists for it. Nothing is marked
-learned that is not. Reproduce the evidence with `python recommender/evaluation/evaluate_text.py` and the test commands in `CONTRIBUTING.md`.
+learned that is not. Reproduce the evidence with `python recommender/evaluation/evaluate_text.py` and the test commands in the README ("Running the tests").
 
 | # | Decision | Learned or fixed | Alternatives considered | Evidence | Weak point |
 |---|---|---|---|---|---|
