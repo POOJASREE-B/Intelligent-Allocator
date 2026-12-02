@@ -4,7 +4,7 @@ A workforce allocation and analytics platform. An employer describes a project a
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Java](https://img.shields.io/badge/Java-17-orange.svg)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3-6db33f.svg)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-6db33f.svg)
 ![MySQL](https://img.shields.io/badge/MySQL-8.4-4479a1.svg)
 
 ## Contents
@@ -47,7 +47,7 @@ Also included: two-factor sign-in (TOTP), password reset by e-mail, "sign out ev
 
 | Layer | Technology |
 |---|---|
-| API | Java 17, Spring Boot 3.3, Spring Security (JWT with rotating refresh tokens), JdbcTemplate and Hibernate, Flyway migrations |
+| API | Java 17, Spring Boot 3.5, Spring Security (JWT with rotating refresh tokens), JdbcTemplate and Hibernate, Flyway migrations |
 | Database | MySQL 8.4 |
 | Recommender | Python 3.12, Flask, scikit-learn (TF-IDF) |
 | Web | React 18, Vite, Tailwind CSS, served by nginx |

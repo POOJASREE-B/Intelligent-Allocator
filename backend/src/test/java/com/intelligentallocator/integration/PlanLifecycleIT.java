@@ -85,7 +85,7 @@ class PlanLifecycleIT extends AbstractApiIT {
         assertThat(plan.get("completion").get("ready_to_complete").asBoolean()).isTrue();
         assertThat(post("/api/allocations/" + s.allocationId() + "/complete", s.employer(), null).status()).isEqualTo(200);
         JsonNode trail = get("/api/allocations/" + s.allocationId() + "/plan/history", s.employee()).body();
-        assertThat(trail.get(trail.size() - 1).get("note").asText()).contains("every planned task was checked off");
+        assertThat(trail.get(trail.size() - 1).get("note").asText()).contains("every required task was checked off");
     }
 
     @Test

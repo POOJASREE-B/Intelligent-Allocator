@@ -51,7 +51,7 @@ class DosIT extends AbstractApiIT {
         String employer = register(email("emp"), "EMPLOYER").get("access_token").asText();
         for (String query : List.of("page=0", "page=-5", "page=99999999999999999999", "size=100000", "size=-1", "size=abc", "page=1.5", "min_available_hours=999",
             "sort=" + "x".repeat(5000), "q=" + "a".repeat(20_000), "skill=" + "1,".repeat(500))) {
-            int status = get("/api/employees?" + query, employer).status();
+            int status = rawAuth("GET", "/api/employees?" + query, employer, null, null).status();   // raw: an oversized request line is answered by the container with a non-JSON page
             assertThat(status).as(query.length() > 40 ? query.substring(0, 40) : query).isBetween(400, 499);
         }
         assertThat(get("/api/notifications?limit=100000", employer).status()).isEqualTo(422);

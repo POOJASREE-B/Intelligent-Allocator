@@ -21,7 +21,6 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.testcontainers.containers.MySQLContainer;
-import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
 /**
@@ -36,8 +35,17 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 abstract class AbstractApiIT {
     static final String PASSWORD = "Str0ng-Passw0rd!";
 
-    @Container @ServiceConnection
+    /**
+     * One MySQL container for the whole test run (the "singleton container" pattern). It is started here and not by the JUnit extension on purpose:
+     * the extension stops a static container after every test class, while Spring caches the application context between classes and keeps
+     * pointing at the old, stopped container (every class after the first then fails with "Connection refused"). Testcontainers removes it when the JVM exits.
+     */
+    @ServiceConnection
     static final MySQLContainer<?> MYSQL = new MySQLContainer<>("mysql:8.4").withDatabaseName("intelligent_allocator");
+
+    static {
+        if (org.testcontainers.DockerClientFactory.instance().isDockerAvailable()) MYSQL.start();
+    }
 
     @LocalServerPort int port;
     @Autowired JdbcTemplate jdbc;
@@ -53,11 +61,21 @@ abstract class AbstractApiIT {
         if (existing != null && existing > 0) return;
         for (String label : new String[] {"Python", "Java", "Kubernetes", "SQL", "Docker"}) {
             String key = label.toLowerCase(java.util.Locale.ROOT);
-            jdbc.update("insert into skills (label, label_key, kind, category, popularity) values (?, ?, 'TECHNOLOGY', 'Software', 10)", label, key);
+            jdbc.update("insert into skills (label, label_key, kind, category, popularity, is_cs) values (?, ?, 'TECHNOLOGY', 'Software', 10, true)", label, key);
             Long id = jdbc.queryForObject("select id from skills where label_key = ?", Long.class, key);
             jdbc.update("insert into skill_aliases (skill_id, alias, alias_key) values (?, ?, ?)", id, label, key);
         }
         skillIndexHolder.invalidate();
+    }
+
+    /**
+     * The database is shared by every test class in the run (see MYSQL above), and the sign-up limit (20 new accounts per address per hour) is kept in
+     * the database. Without this reset the whole run would count as one address registering hundreds of accounts. Each test starts with an empty
+     * counter; a test that checks the limit itself still sees it build up within that single test.
+     */
+    @org.junit.jupiter.api.BeforeEach
+    void resetThrottleCounters() {
+        jdbc.update("delete from auth_attempts");
     }
 
     record Resp(int status, JsonNode body) {}

@@ -17,7 +17,7 @@ public final class EmployeeDtos {
     public record EmployeeSkillIn(Long skillId, String label, Object level, Double years, String notes) {}
 
     public record EmployeeSkillOut(long id, Long skillId, String label, String kind, String category, int level, String levelLabel, String levelInput,
-                                   Double years, String notes, String evidence, String levelInterpretation, boolean levelAssumed) {}
+                                   Double years, String notes, String evidence, String levelInterpretation, boolean levelAssumed, boolean fromDocument) {}
 
     public record SuggestionOut(long skillId, String label, String kind, String mention, int occurrences, long documentId, String documentTitle,
                                 boolean alreadyAdded) {}

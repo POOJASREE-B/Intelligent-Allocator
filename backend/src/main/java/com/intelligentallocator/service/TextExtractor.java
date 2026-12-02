@@ -62,7 +62,7 @@ public class TextExtractor {
             return new Extraction(ExtractionStatus.UNSUPPORTED, null, "Stored as proof; text cannot be read from this file type.");
         } catch (Exception | LinkageError | StackOverflowError | OutOfMemoryError e) {
             log.warn("could not read an uploaded file", e);
-            return new Extraction(ExtractionStatus.FAILED, null, "Could not read the file (" + e.getClass().getSimpleName() + ").");
+            return new Extraction(ExtractionStatus.FAILED, null, "Could not read the file. It may be damaged or in a format that cannot be read.");
         }
     }
 

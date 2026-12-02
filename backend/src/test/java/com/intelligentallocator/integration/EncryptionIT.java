@@ -93,8 +93,9 @@ class EncryptionIT extends AbstractApiIT {
     void aFileCannotBeSwappedOrAlteredOnDisk() throws Exception {
         String alice = register(email("alice"), "EMPLOYEE").get("access_token").asText();
         String bob = register(email("bob"), "EMPLOYEE").get("access_token").asText();
-        long aliceDoc = upload(alice, "a.txt", "alice's file".getBytes(StandardCharsets.UTF_8));
-        long bobDoc = upload(bob, "b.txt", "bob's file".getBytes(StandardCharsets.UTF_8));
+        byte[] aliceContent = resume("Alice's own file").getBytes(StandardCharsets.UTF_8);       // only a real resume, certificate or paper is accepted
+        long aliceDoc = upload(alice, "a.txt", aliceContent);
+        long bobDoc = upload(bob, "b.txt", resume("Bob's own file").getBytes(StandardCharsets.UTF_8));
         Path alicePath = fileOf(userId(alice), aliceDoc);
         Path bobPath = fileOf(userId(bob), bobDoc);
 
@@ -110,7 +111,7 @@ class EncryptionIT extends AbstractApiIT {
         assertThat(download("/api/me/documents/" + aliceDoc + "/download", alice).status()).as("a changed file is refused").isGreaterThanOrEqualTo(400);
         // 3. put the real bytes back
         Files.write(alicePath, aliceBytes);
-        assertThat(download("/api/me/documents/" + aliceDoc + "/download", alice).bytes()).isEqualTo("alice's file".getBytes(StandardCharsets.UTF_8));
+        assertThat(download("/api/me/documents/" + aliceDoc + "/download", alice).bytes()).isEqualTo(aliceContent);
     }
 
     @Test
@@ -119,9 +120,19 @@ class EncryptionIT extends AbstractApiIT {
         long id = userId(worker);
         long doc;
         try { doc = upload(worker, "cv.txt", SECRET_TEXT.getBytes(StandardCharsets.UTF_8)); } catch (Exception e) { throw new IllegalStateException(e); }
-        // an attacker with database write access copies the encrypted document text into the bio column
-        jdbc.update("update employee_profiles set bio = (select extracted_text from documents where id = ?) where user_id = ?", doc, id);
-        int status = get("/api/me/profile", worker).status();
-        assertThat(status).as("the value was sealed for a different column, so it must not decrypt there").isGreaterThanOrEqualTo(400);
+        try {
+            // an attacker with database write access copies the encrypted document text into the bio column
+            jdbc.update("update employee_profiles set bio = (select extracted_text from documents where id = ?) where user_id = ?", doc, id);
+            Resp profile = get("/api/me/profile", worker);
+            // the value was sealed for a different column, so it must not decrypt there: it is withheld (not shown, no server error)
+            assertThat(profile.status()).isEqualTo(200);
+            assertThat(profile.body().toString()).doesNotContain("ZEBRA-CONFIDENTIAL-4412");
+            assertThat(profile.body().path("bio").asText("")).isEmpty();
+            // other people's lists keep working while that one row is damaged
+            String employer = register(email("emp"), "EMPLOYER").get("access_token").asText();
+            assertThat(get("/api/employees", employer).status()).isEqualTo(200);
+        } finally {
+            jdbc.update("update employee_profiles set bio = null where user_id = ?", id);     // leave the shared test database clean
+        }
     }
 }

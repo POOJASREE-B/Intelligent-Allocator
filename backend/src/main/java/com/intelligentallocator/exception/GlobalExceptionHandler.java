@@ -19,6 +19,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.web.firewall.RequestRejectedException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -77,6 +78,13 @@ public class GlobalExceptionHandler {
     ResponseEntity<Map<String, Object>> unreadable(Exception ex) {
         if (BodyLimitFilter.causedByTooLarge(ex)) return body(HttpStatus.PAYLOAD_TOO_LARGE, "The request is too large.");
         return body(HttpStatus.UNPROCESSABLE_ENTITY, "The request is not valid. Check the values you sent.");
+    }
+
+    /** The request firewall refuses hostile requests (odd parameter names, encoded slashes ...). That is the client's mistake, never a server error. */
+    @ExceptionHandler(RequestRejectedException.class)
+    ResponseEntity<Map<String, Object>> rejected(RequestRejectedException ex) {
+        log.debug("request rejected by the firewall: {}", ex.getMessage());
+        return body(HttpStatus.BAD_REQUEST, "The request is not valid.");
     }
 
     @ExceptionHandler(AccessDeniedException.class)

@@ -1,0 +1,17 @@
+# CVE-2026-47884: Spring Framework XsltView path limitation (spring-webmvc 6.2.x).
+# Not exploitable here: the API returns JSON only, uses no view technology and no XsltView,
+# and has no "/**" mapping that renders views. The open-source fix exists only in Spring
+# Framework 7 (Spring Boot 4); the 6.2 fix is commercial-only. Revisit when moving to Spring Boot 4.
+# Review date: 2027-03-01
+CVE-2026-47884
+
+# CVE-2026-65182, CVE-2026-65905, CVE-2026-68525: Apache Tomcat security-constraint, DIGEST and FORM
+# authentication bypasses. Their fix is Tomcat 10.1.58, which was not yet on Maven Central when this
+# was written (the newest published 10.1.x is pinned in backend/pom.xml). Not exploitable here:
+# the API authenticates with JWT through Spring Security filters and uses none of Tomcat's own
+# authenticators or web.xml security constraints. Remove these three lines once 10.1.58 is published
+# and the tomcat.version property is raised.
+# Review date: 2027-01-15
+CVE-2026-65182
+CVE-2026-65905
+CVE-2026-68525

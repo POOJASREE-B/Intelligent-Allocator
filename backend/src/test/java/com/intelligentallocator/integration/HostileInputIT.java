@@ -86,7 +86,7 @@ class HostileInputIT extends AbstractApiIT {
         String employer = register(email("emp"), "EMPLOYER").get("access_token").asText();
         for (String method : List.of("TRACE", "OPTIONS", "HEAD", "PATCH", "DELETE", "PUT")) {
             Raw r = rawAuth(method, "/api/auth/me", employer, null, null);
-            assertThat(r.status()).as(method).isIn(200, 204, 401, 403, 404, 405);
+            assertThat(r.status()).as(method).isIn(200, 204, 400, 401, 403, 404, 405);
             assertThat(r.text() == null ? "" : r.text()).doesNotContain("TRACE /api");
         }
         Raw override = raw("GET", "/api/auth/me", Map.of("Authorization", "Bearer " + employer, "X-HTTP-Method-Override", "DELETE"), null);
@@ -132,7 +132,7 @@ class HostileInputIT extends AbstractApiIT {
     @Test
     void aDownloadCanNeverBeTurnedIntoAPage() throws Exception {
         String worker = register(email("worker"), "EMPLOYEE").get("access_token").asText();
-        String html = "<html><body>Python developer<script>alert(document.cookie)</script></body></html>";
+        String html = "<html><body>" + resume("Python developer") + "<script>alert(document.cookie)</script></body></html>";       // a real resume, so it is accepted and can be downloaded again
         int served = 0;
         for (String[] file : new String[][] {{"page.html", "text/html"}, {"image.svg", "image/svg+xml"}, {"cv.pdf", "application/pdf"}, {"notes.txt", "text/plain"}, {"x.js", "application/javascript"}}) {
             Raw up = upload(worker, file[0], file[1], html.getBytes(StandardCharsets.UTF_8), Map.of());

@@ -128,7 +128,7 @@ public class EmployeeDataService {
         }
         return new EmployeeSkillOut(s.getId(), s.getSkillId(), s.getLabel(), catalogue == null ? null : catalogue.getKind().value(),
             catalogue == null ? null : catalogue.getCategory(), s.getLevel(), LevelParser.LEVEL_LABELS.get(s.getLevel()), s.getLevelInput(), s.getYears(),
-            s.getNotes(), evidence, interpretation, s.isLevelAssumed());
+            s.getNotes(), evidence, interpretation, s.isLevelAssumed(), s.isFromDocument());
     }
 
     public static List<TopSkillOut> topSkills(EmployeeData data, int limit) {
