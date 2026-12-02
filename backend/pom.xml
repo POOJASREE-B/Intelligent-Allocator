@@ -20,7 +20,7 @@
     <!-- Spring Boot 3.3 ships Lombok 1.18.34, which silently generates nothing on JDK 23+ ("cannot find symbol getId()"); 1.18.38 supports JDK 24 -->
     <lombok.version>1.18.38</lombok.version>
     <jjwt.version>0.12.6</jjwt.version>
-    <pdfbox.version>3.0.3</pdfbox.version>
+    <pdfbox.version>3.0.8</pdfbox.version>
     <poi.version>5.3.0</poi.version>
   </properties>
 
