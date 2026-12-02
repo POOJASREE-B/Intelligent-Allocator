@@ -5,13 +5,8 @@
 # Review date: 2027-03-01
 CVE-2026-47884
 
-# CVE-2026-65182, CVE-2026-65905, CVE-2026-68525: Apache Tomcat security-constraint, DIGEST and FORM
-# authentication bypasses. Their fix is Tomcat 10.1.58, which was not yet on Maven Central when this
-# was written (the newest published 10.1.x is pinned in backend/pom.xml). Not exploitable here:
-# the API authenticates with JWT through Spring Security filters and uses none of Tomcat's own
-# authenticators or web.xml security constraints. Remove these three lines once 10.1.58 is published
-# and the tomcat.version property is raised.
-# Review date: 2027-01-15
-CVE-2026-65182
-CVE-2026-65905
-CVE-2026-68525
+# CVE-2026-47890: Spring Framework stream corruption when view fragments are sent over Server-Sent Events.
+# Spring rates it LOW and it needs an app that streams view fragments over SSE with attacker-controlled
+# content. This API has no SseEmitter, no text/event-stream endpoint and no view technology (JSON only).
+# The open-source fix is Spring Framework 7.0.9 (Spring Boot 4). Review date: 2027-03-01
+CVE-2026-47890

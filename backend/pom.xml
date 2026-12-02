@@ -23,7 +23,7 @@
     <pdfbox.version>3.0.3</pdfbox.version>
     <poi.version>5.3.0</poi.version>
     <!-- Patched embedded Tomcat (several HIGH/CRITICAL advisories fixed in 10.1.58); Spring Boot manages the rest of the stack -->
-    <tomcat.version>10.1.57</tomcat.version>
+    <tomcat.version>10.1.59</tomcat.version>
   </properties>
 
   <dependencies>
